@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contacto — Patitas Felices</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header small">
+    <div class="brand">
+      <img src="images/logo.svg" alt="Patitas Felices logo" class="logo">
+      <div>
+        <h1>Patitas Felices</h1>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <a href="index.html">Inicio</a>
+      <a href="perfil.html">Animales</a>
+    </nav>
+  </header>
+
+  <main class="contact-main">
+    <h2>Contacto</h2>
+    <p>Escríbenos o completa el formulario y te responderemos en la mayor brevedad posible.</p>
+
+    <form class="contact-form" novalidate>
+      <div class="field">
+        <label for="nombre">Nombre *</label>
+        <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required>
+      </div>
+      <div class="field">
+        <label for="apellidos">Apellidos *</label>
+        <input id="apellidos" name="apellidos" type="text" placeholder="Tus apellidos" required>
+      </div>
+      <div class="field">
+        <label for="ciudad">Ciudad *</label>
+        <input id="ciudad" name="ciudad" type="text" placeholder="Ciudad" required>
+      </div>
+      <div class="field">
+        <label for="email">Correo electrónico *</label>
+        <input id="email" name="email" type="email" placeholder="correo@ejemplo.com" required>
+      </div>
+      <div class="field">
+        <label for="telefono">Teléfono</label>
+        <input id="telefono" name="telefono" type="tel" placeholder="+57 300 000 0000">
+      </div>
+      <div class="field">
+        <label for="tipo">Tipo de consulta *</label>
+        <select id="tipo" name="tipo" required>
+          <option value="">Selecciona...</option>
+          <option>Adopción</option>
+          <option>Donación</option>
+          <option>Voluntariado</option>
+          <option>Información general</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="mensaje">Mensaje *</label>
+        <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje" required></textarea>
+      </div>
+
+      <!-- Simulated validation states examples -->
+      <div class="form-status">
+        <p class="error">Error: El campo correo electrónico tiene formato incorrecto.</p>
+        <p class="success">¡Formulario listo para enviar! (simulado)</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" type="submit">Enviar</button>
+        <a class="btn ghost" href="index.html">Cancelar</a>
+      </div>
+    </form>
+
+    <section class="contact-info">
+      <h3>Contacto directo</h3>
+      <p>Email: <a href="mailto:contacto@patitasfelices.org">contacto@patitasfelices.org</a></p>
+      <p>Teléfono: +57 300 000 0000</p>
+      <p>Síguenos: <a href="#">Instagram</a> • <a href="#">Facebook</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>Fundación Patitas Felices © 2025</div>
+  </footer>
+</body>
+</html>

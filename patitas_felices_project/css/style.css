@@ -1,0 +1,116 @@
+
+/* CSS principal: responsive, accesible y con animaciones CSS-only para carrusel */
+
+/* Reset simple */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color:#143; background:#f7f9fb; line-height:1.4}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+
+/* Layout */
+.site-header{display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;background:#fff;box-shadow:0 2px 6px rgba(3,10,18,0.04);position:sticky;top:0;z-index:20}
+.brand{display:flex;gap:0.75rem;align-items:center}
+.logo{width:56px;height:56px}
+.brand h1{font-size:1.1rem;margin-bottom:2px}
+.brand span{color:#f06548}
+.main-nav a{margin-left:1rem;padding:0.35rem 0.5rem;border-radius:6px}
+.main-nav a:hover{background:rgba(0,0,0,0.04)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:2rem}
+.hero-text{align-self:center}
+.hero-text h2{font-size:2rem;margin-bottom:0.5rem;color:#0b3a2f}
+.btn{display:inline-block;padding:0.6rem 1rem;border-radius:8px;border:1px solid transparent;font-weight:600;margin-right:0.5rem}
+.btn.primary{background:#0b7a66;color:#fff}
+.btn.ghost{background:transparent;border:1px solid #0b7a66;color:#0b7a66}
+
+/* Carousel CSS-only (auto slide cada 3s) */
+.carousel{overflow:hidden;border-radius:12px;box-shadow:0 6px 18px rgba(3,10,18,0.06)}
+.slides{display:flex;width:300%;animation:slide 9s linear infinite}
+.slide{width:100%;flex:0 0 100%;position:relative}
+.slide img{height:320px;object-fit:cover;width:100%}
+.slide figcaption{position:absolute;left:1rem;bottom:1rem;background:rgba(0,0,0,0.5);color:#fff;padding:0.4rem 0.6rem;border-radius:6px;font-size:0.9rem}
+
+/* keyframes: 3 slides, cada 3s */
+@keyframes slide{
+  0%{transform:translateX(0%)}
+  30%{transform:translateX(0%)}
+  33%{transform:translateX(-100%)}
+  63%{transform:translateX(-100%)}
+  66%{transform:translateX(-200%)}
+  96%{transform:translateX(-200%)}
+  100%{transform:translateX(0%)}
+}
+
+/* Highlights and mission/vision */
+.highlights{display:grid;grid-template-columns:2fr 1fr;gap:1rem;padding:2rem}
+.about{background:#fff;padding:1.25rem;border-radius:12px;box-shadow:0 6px 18px rgba(3,10,18,0.04)}
+.mission-vision{display:flex;flex-direction:column;gap:1rem}
+.mv{background:#fff;padding:1rem;border-radius:10px;display:flex;gap:0.75rem;align-items:flex-start}
+.mv img{width:36px;height:36px}
+
+/* Gallery mosaic */
+.gallery{padding:1.5rem}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:0.5rem}
+.mosaic img{height:140px;object-fit:cover;border-radius:8px}
+
+/* Catalog grid */
+.catalog{padding:1.5rem;background:linear-gradient(180deg,#fbfbfb,#fff);border-top:1px solid rgba(3,10,18,0.02)}
+.filters{margin-bottom:1rem;display:flex;gap:0.5rem;flex-wrap:wrap}
+.chip{border:1px solid rgba(0,0,0,0.08);padding:0.45rem 0.6rem;border-radius:999px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.card{background:#fff;padding:0.75rem;border-radius:10px;box-shadow:0 6px 14px rgba(3,10,18,0.04);text-align:center}
+.card img{height:140px;object-fit:cover;border-radius:8px;margin-bottom:0.5rem}
+.card .status{display:inline-block;margin-top:0.5rem;padding:0.25rem 0.5rem;border-radius:999px;font-size:0.85rem}
+.card.available .status{background:#e6f9f0;color:#047a4e}
+.card.adopted .status{background:#ffecec;color:#b03a3a}
+
+/* Testimonials */
+.testimonials{padding:1.5rem;display:grid;gap:0.75rem}
+blockquote{background:#fff;padding:1rem;border-radius:10px}
+
+/* Profile page */
+.profile-main{padding:1.5rem}
+.profile-hero{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:center;background:#fff;padding:1rem;border-radius:12px}
+.profile-hero img{border-radius:12px;height:320px;object-fit:cover}
+.related-row{display:flex;gap:0.5rem}
+.related-row img{height:100px;border-radius:8px}
+
+/* Contact page */
+.contact-main{padding:1.5rem;display:grid;grid-template-columns:2fr 1fr;gap:1rem}
+.contact-form{background:#fff;padding:1rem;border-radius:12px;box-shadow:0 8px 20px rgba(3,10,18,0.04)}
+.field{margin-bottom:0.75rem;display:flex;flex-direction:column}
+.field label{font-size:0.9rem;margin-bottom:0.25rem}
+.field input,.field textarea,.field select{padding:0.6rem;border-radius:8px;border:1px solid rgba(0,0,0,0.08)}
+.form-status .error{color:#b03a3a;background:#fff0f0;padding:0.5rem;border-radius:6px;display:none}
+.form-status .success{color:#046a3b;background:#f0fff3;padding:0.5rem;border-radius:6px;display:none}
+/* Show examples (simulate using classes .show-error / .show-success on form) */
+.contact-form.show-error .form-status .error{display:block}
+.contact-form.show-success .form-status .success{display:block}
+
+/* Footer */
+.site-footer{display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;background:#fff;border-top:1px solid rgba(3,10,18,0.03);margin-top:1.5rem}
+
+/* Small helpers */
+.small .logo{width:44px;height:44px}
+.primary{font-weight:700}
+
+/* Responsive: 3 breakpoints */
+@media (max-width:1024px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .mosaic{grid-template-columns:repeat(2,1fr)}
+  .hero{grid-template-columns:1fr}
+  .highlights{grid-template-columns:1fr}
+  .profile-hero{grid-template-columns:1fr}
+  .contact-main{grid-template-columns:1fr}
+}
+
+@media (max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .mosaic{grid-template-columns:1fr}
+  .brand h1{font-size:1rem}
+  .hero-text h2{font-size:1.4rem}
+  .slides{animation-duration:9s}
+  .site-header{padding:0.6rem 1rem}
+  .site-footer{flex-direction:column;gap:0.5rem;align-items:flex-start}
+}
